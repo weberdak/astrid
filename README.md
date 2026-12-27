@@ -6,8 +6,8 @@ A high-performance tool for simulating PISA wheels and fitting them to oriented 
 
 Astrid enables you to:
 
-* **Simulate** PISA wheels with customisable parameters for helical orientation and dynamics, lipid bilayer orientation, peptide bond geometry, <sup>15</sup>N chemical shift tensor, and <sup>15</sup>N-<sup>1</sup>H dipolar coupling.
-* **Fit** α-helix tilt, rotation, and order parameters to <sup>15</sup>N chemical shifts and <sup>15</sup>N-<sup>1</sup>H dipolar couplings from 1D or 2D NMR experiments, including incomplete datasets.
+* **Simulate** PISA wheels with customisable parameters for helical orientation and dynamics, lipid bilayer orientation, peptide bond geometry, ¹⁵N chemical shift tensor, and ¹⁵N-¹H dipolar coupling.
+* **Fit** α-helix tilt, rotation, and order parameters to ¹⁵N chemical shifts and ¹⁵N-¹H dipolar couplings from 1D or 2D NMR experiments, including incomplete datasets.
 
 Astrid provides:
 

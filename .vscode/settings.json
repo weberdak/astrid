@@ -30,11 +30,14 @@
   "cSpell.language": "en-AU",
   "cSpell.words": [
     "bicelle",
+    "bilayer",
+    "customisable",
     "nalgebra",
     "normalize",
     "prec",
     "rmsd",
-    "sarcolipin"
+    "sarcolipin",
+    "transmembrane"
   ],
   "python.testing.pytestArgs": ["tests"],
   "python.testing.unittestEnabled": false,
