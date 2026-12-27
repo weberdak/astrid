@@ -15,7 +15,7 @@ pub struct Params {
     pub phi: f64,
     /// Psi dihedral angle for an ideal helix in radians (-π to π)
     pub psi: f64,
-    /// Beta rotation of the 15N PAS with respect to the amide plane in radians (0-π)
+    /// Beta rotation of the 15N PAS from amide plane in radians (0-π)
     pub beta: f64,
     /// CA-C-N bond angle in radians
     pub ca_c_n: f64,
@@ -33,9 +33,9 @@ pub struct Params {
     pub n_ca: f64,
     /// Smallest component of the 15N CSA tensor in ppm
     pub delta_xx: f64,
-    /// Largest component of the 15N CSA tensor in ppm
-    pub delta_yy: f64,
     /// Intermediate component of the 15N CSA tensor in ppm
+    pub delta_yy: f64,
+    /// Largest component of the 15N CSA tensor in ppm
     pub delta_zz: f64,
     /// Isotropic chemical shift calculated from the 15N CSA tensor in ppm
     pub shift_iso: f64,
