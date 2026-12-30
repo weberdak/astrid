@@ -1,6 +1,7 @@
 # Developer Guide
 
-How to set up your environment and check changes. Run all commands from the repository root.
+How to set up your environment and check changes. Run all commands from the
+repository root.
 
 ## Set up Rust
 

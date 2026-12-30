@@ -1,6 +1,7 @@
 {
   "editor.inlayHints.enabled": "offUnlessPressed",
   "editor.renderWhitespace": "all",
+  "files.eol": "\n",
   "editor.rulers": [88, 120],
   "[rust]": {
     "editor.tabSize": 4,
