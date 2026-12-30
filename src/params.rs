@@ -1,17 +1,13 @@
-// Several parameters and accessors are not consumed by the program yet.
-#![allow(dead_code)]
-
 mod io;
 
 use std::error::Error;
 use std::fmt;
 use std::path::PathBuf;
 
-#[allow(unused_imports)]
 pub use io::ParamsError;
 
 /// One-letter codes of the standard amino acids
-const AMINO_ACIDS: &str = "ACDEFGHIKLMNPQRSTVWY";
+pub(crate) const AMINO_ACIDS: &str = "ACDEFGHIKLMNPQRSTVWY";
 
 /// A parameter value that is out of range or inconsistent with other parameters
 #[derive(Clone, Debug, PartialEq)]
@@ -23,7 +19,7 @@ pub struct ValidationError {
 }
 
 impl ValidationError {
-    fn new(parameter: &'static str, message: impl Into<String>) -> Self {
+    pub(crate) fn new(parameter: &'static str, message: impl Into<String>) -> Self {
         Self {
             parameter,
             message: message.into(),
@@ -74,9 +70,9 @@ pub struct FitErrors {
     pub replicates: usize,
     /// Seed to randomise peak positions for each replicate
     pub random_seed: u64,
-    /// Average FWHM of peaks in 15N dimension in ppm
+    /// Standard deviation of the noise added to 15N chemical shifts in ppm
     pub sigma_15n: f64,
-    /// Average FWHM of peaks in 15N-1H dipolar coupling dimension in kHz
+    /// Standard deviation of the noise added to 15N-1H dipolar couplings in kHz
     pub sigma_dc: f64,
 }
 

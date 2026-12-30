@@ -54,5 +54,5 @@ resnum-exclude = [] # Experimental residue numbers to exclude from fitting
 fit-errors = false # Set to true to estimate fitting errors
 replicates = 10 # Number of replicate fits to use for error estimation
 random-seed = 42 # Seed to randomise peak positions for each replicate
-sigma-15n = 1.6 # Average FWHM of peaks in 15N dimension in ppm
-sigma-dc = 0.4 # Average FWHM of peaks in 15N-1H dipolar coupling dimension in kHz
+sigma-15n = 1.6 # Standard deviation of the noise added to 15N chemical shifts in ppm
+sigma-dc = 0.4 # Standard deviation of the noise added to 15N-1H dipolar couplings in kHz

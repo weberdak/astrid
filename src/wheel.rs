@@ -1,12 +1,14 @@
 use crate::matrix_a::calc_matrix_a;
 use crate::params::{Params, ValidationError};
-use crate::residue::{self, Residue, ResidueData};
+use crate::residue::{Residue, ResidueData};
+use crate::wave::Wave;
 use nalgebra::Matrix3;
 
 /// A wheel of residues with experimental and simulated peaks
 ///
 /// Methods provide for dynamic and efficient recalculation of simulated peaks and RMSD
 /// when parameters are changed one at a time.
+#[derive(Clone)]
 pub struct Wheel {
     /// Parameters for the simulation
     params: Params,
@@ -56,6 +58,18 @@ impl Wheel {
         };
         wheel.update_rmsd();
         Ok(wheel)
+    }
+
+    /// Current parameters of the wheel
+    pub fn params(&self) -> &Params {
+        &self.params
+    }
+
+    /// Continuous wave of shifts and couplings over one rotation of the helix
+    pub fn wave(&self, num_points: usize) -> Wave {
+        let mut wave = Wave::new(num_points);
+        wave.update(&self.params, &self.matrix_a);
+        wave
     }
 
     /// Set or unset label of specific residue in the wheel
@@ -350,8 +364,8 @@ mod tests {
     /// Update label of specific residue in the wheel
     fn test_update_residue_label() {
         let mut wheel = test_wheel();
-        wheel.update_label(2, Some([b'A']));
-        assert_eq!(wheel.residues[1].label, Some([b'A']));
+        wheel.update_label(2, Some(*b"A"));
+        assert_eq!(wheel.residues[1].label, Some(*b"A"));
         wheel.update_label(2, None);
         assert_eq!(wheel.residues[1].label, None);
     }
@@ -360,14 +374,14 @@ mod tests {
     /// Reject a residue number that is too low
     fn test_update_label_low_residue_number() {
         let mut wheel = test_wheel();
-        assert!(wheel.update_label(0, Some([b'A'])).is_err());
+        assert!(wheel.update_label(0, Some(*b"A")).is_err());
     }
 
     #[test]
     /// Reject a residue number that is too high
     fn test_update_label_high_residue_number() {
         let mut wheel = test_wheel();
-        assert!(wheel.update_label(6, Some([b'A'])).is_err());
+        assert!(wheel.update_label(6, Some(*b"A")).is_err());
     }
 
     #[test]

@@ -34,6 +34,7 @@ impl ResidueData {
 
 /// Stores labelling and experimental data for a residue in a protein sequence, and
 /// calculates simulated peaks and RMSD.
+#[derive(Clone)]
 pub struct Residue {
     /// Index relative to reference residue in the sequence
     pub index: isize,
