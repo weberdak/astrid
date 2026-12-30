@@ -22,8 +22,7 @@ target
 
 
 # Added by cargo
-
 /target
 
 # Custom for this project
-cob.xml
+cov-rust.xml
