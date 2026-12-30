@@ -16,9 +16,9 @@ pub fn calc_paf_coords(
     matrix_a: &Matrix3<f64>,
 ) -> Vector3<f64> {
     let matrix_x = Vector3::new(
-        rotation.cos() * params.tilt.sin(),
-        rotation.sin() * params.tilt.sin(),
-        params.tilt.cos(),
+        rotation.cos() * params.tilt_rad().sin(),
+        rotation.sin() * params.tilt_rad().sin(),
+        params.tilt_rad().cos(),
     );
     matrix_a.transpose() * matrix_x
 }

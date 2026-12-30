@@ -59,7 +59,7 @@ impl Residue {
     /// Create a new Residue instance with default values
     pub fn new(index: isize, params: &Params) -> Self {
         // 3.6 residues per turn in an ideal helix (100 degrees per residue)
-        let rotation = (params.rotation - index as f64 * 100.0_f64.to_radians())
+        let rotation = (params.rotation_rad() - index as f64 * 100.0_f64.to_radians())
             .rem_euclid(2.0 * PI);
         Self {
             index,
@@ -100,8 +100,9 @@ impl Residue {
 
     /// Update the rotation of the reference residue and recalculate simulated peaks
     pub fn update_rotation(&mut self, params: &Params, matrix_a: &Matrix3<f64>) {
-        self.rotation = (params.rotation - self.index as f64 * 100.0_f64.to_radians())
-            .rem_euclid(2.0 * PI);
+        self.rotation = (params.rotation_rad()
+            - self.index as f64 * 100.0_f64.to_radians())
+        .rem_euclid(2.0 * PI);
         self.calc_peak(params, matrix_a);
     }
 
@@ -170,10 +171,10 @@ mod tests {
     /// https://github.com/weberdak/pisa.py/tree/master/examples/sarcolipin/sln_explore_log.dat
     fn generate_test_params() -> Params {
         let mut params = Params::new();
-        params.update_flip_angle(90.0);
-        params.update_order_parameter(0.9);
-        params.tilt = 24.6_f64.to_radians();
-        params.rotation = 46.0_f64.to_radians();
+        params.set_flip_deg(90.0).unwrap();
+        params.set_order(0.9).unwrap();
+        params.set_tilt_deg(24.6).unwrap();
+        params.set_rotation_deg(46.0).unwrap();
         params
     }
 
@@ -191,10 +192,10 @@ mod tests {
     /// Rotation should always be between 0 and 2π radians
     fn test_rotation_within_bounds_at_init() {
         let mut params = generate_test_params();
-        params.rotation = 1000.0_f64.to_radians();
+        params.set_rotation_deg(1000.0).unwrap();
         let residue = Residue::new(-3, &params);
         assert!(residue.rotation >= 0.0 && residue.rotation < 2.0 * PI);
-        params.rotation = -1000.0_f64.to_radians();
+        params.set_rotation_deg(-1000.0).unwrap();
         let residue = Residue::new(-3, &params);
         assert!(residue.rotation >= 0.0 && residue.rotation < 2.0 * PI);
     }
@@ -204,11 +205,11 @@ mod tests {
     fn test_rotation_update_is_expected_value() {
         let matrix_a = generate_test_matrix_a();
         let mut params = generate_test_params();
-        params.rotation = 0.0_f64.to_radians();
+        params.set_rotation_deg(0.0).unwrap();
         // Second residue is 100 deg less than the reference residue
         let mut residue = Residue::new(1, &params);
         assert!((residue.rotation - 260.0_f64.to_radians()).abs() < 1e-6);
-        params.rotation = 100.0_f64.to_radians();
+        params.set_rotation_deg(100.0).unwrap();
         residue.update_rotation(&params, &matrix_a); // Should reduce to 0 deg
         assert!((residue.rotation - 0.0).abs() < 1e-6);
     }
@@ -218,11 +219,11 @@ mod tests {
     fn test_rotation_within_bounds_after_update() {
         let matrix_a = generate_test_matrix_a();
         let mut params = generate_test_params();
-        params.rotation = 1000.0_f64.to_radians();
+        params.set_rotation_deg(1000.0).unwrap();
         let mut residue = Residue::new(-3, &params);
         residue.update_rotation(&params, &matrix_a);
         assert!(residue.rotation >= 0.0 && residue.rotation < 2.0 * PI);
-        params.rotation = -1000.0_f64.to_radians();
+        params.set_rotation_deg(-1000.0).unwrap();
         let mut residue = Residue::new(-3, &params);
         residue.update_rotation(&params, &matrix_a);
         assert!(residue.rotation >= 0.0 && residue.rotation < 2.0 * PI);

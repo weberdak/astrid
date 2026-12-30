@@ -9,16 +9,16 @@ mod wheel;
 use residue::ResidueData;
 use wheel::Wheel;
 
-fn main() {
-
+fn main() -> Result<(), params::ValidationError> {
     /// Create a wheel from SLN experimental data.
     /// https://github.com/weberdak/pisa.py/blob/master/examples/sarcolipin/sln_explore_log.dat
-    fn create_sln_wheel() -> wheel::Wheel {
+    fn create_sln_wheel() -> Result<wheel::Wheel, params::ValidationError> {
         let mut params = params::Params::new();
-        params.update_flip_angle(90.0);
-        params.update_order_parameter(0.9);
-        params.tilt = 24.6_f64.to_radians();
-        params.rotation = 46.0_f64.to_radians();
+        params.set_flip_deg(90.0)?;
+        params.set_order(0.9)?;
+        params.set_tilt_deg(24.6)?;
+        params.set_rotation_deg(46.0)?;
+        params.set_resnum_range(1, 31, 6)?;
 
         let data = vec![
             ResidueData::new(-5, Some([b'M']), None, None, true), // M1
@@ -48,24 +48,26 @@ fn main() {
             ResidueData::new(19, Some([b'L']), Some(101.172), Some(4.048), false), // L25
             ResidueData::new(20, Some([b'V']), Some(94.381), Some(2.116), false), // V26
             ResidueData::new(21, Some([b'R']), Some(78.544), Some(2.753), false), // R27
-            ResidueData::new(22, Some([b'S']), Some(83.277), Some(4.144), true), // S28
+            ResidueData::new(22, Some([b'S']), Some(83.277), Some(4.144), true),  // S28
             ResidueData::new(23, Some([b'Y']), Some(114.132), Some(1.075), true), // Y29
-            ResidueData::new(24, Some([b'Q']), None, None, true), // Q30
+            ResidueData::new(24, Some([b'Q']), None, None, true),                 // Q30
             ResidueData::new(25, Some([b'Y']), Some(110.256), Some(1.606), true), // Y31
         ];
-        Wheel::from_data(params, 6, 1, data)
+        Wheel::from_data(params, data)
     }
 
     // Print Experimental and Simulated peaks for the SLN wheel
-    //let wheel = create_sln_wheel();
+    //let wheel = create_sln_wheel()?;
     //println!("{}", wheel.as_csv(3));
-    let params = params::Params::new();
-    let mut wheel = Wheel::new(params, 5, 1, 1);
-    wheel.update_exp_shift(1, Some(205.0));
-    wheel.update_exp_dipolar_coupling(1, Some(10.0));
+    let mut params = params::Params::new();
+    params.set_resnum_range(1, 5, 1)?;
+    let mut wheel = Wheel::new(params);
+    wheel.update_exp_shift(1, Some(205.0))?;
+    wheel.update_exp_dipolar_coupling(1, Some(10.0))?;
     println!("{}", wheel.as_csv(6));
     println!("{}", wheel.rmsd);
-    wheel.update_coupling_constant(15.0);
+    wheel.update_coupling_constant(15.0)?;
     println!("{}", wheel.as_csv(6));
     println!("{}", wheel.rmsd);
+    Ok(())
 }

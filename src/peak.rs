@@ -5,22 +5,20 @@ use nalgebra::Vector3;
 #[inline]
 pub fn calc_shift(params: &Params, paf_coords: &Vector3<f64>) -> f64 {
     // Value without factoring in order or flip angle.
-    let raw = params.delta_xx * paf_coords.x.powi(2)
-        + params.delta_yy * paf_coords.y.powi(2)
-        + params.delta_zz * paf_coords.z.powi(2);
-    (raw - params.shift_iso) * params.scalar + params.shift_iso
+    let raw = params.delta_xx() * paf_coords.x.powi(2)
+        + params.delta_yy() * paf_coords.y.powi(2)
+        + params.delta_zz() * paf_coords.z.powi(2);
+    (raw - params.shift_iso()) * params.scalar() + params.shift_iso()
 }
 
 /// Calculate the oriented 15N-1H dipolar coupling in kHz
 #[inline]
 pub fn calc_dipolar_coupling(params: &Params, paf_coords: &Vector3<f64>) -> f64 {
-    params.coupling
+    let beta = params.beta_rad();
+    params.coupling()
         * 0.5
-        * (3.0
-            * (params.beta.sin() * paf_coords.x + params.beta.cos() * paf_coords.z)
-                .powi(2)
-            - 1.0)
-        * params.scalar
+        * (3.0 * (beta.sin() * paf_coords.x + beta.cos() * paf_coords.z).powi(2) - 1.0)
+        * params.scalar()
 }
 
 #[cfg(test)]
@@ -74,8 +72,8 @@ mod tests {
     #[test]
     fn test_calc_paf_coords_flipped() {
         let mut params = Params::new();
-        params.update_flip_angle(90.0);
-        params.update_order_parameter(0.8);
+        params.set_flip_deg(90.0).unwrap();
+        params.set_order(0.8).unwrap();
         let matrix_a = calc_matrix_a(&params);
 
         // [rotation, shift, coupling] for flipped parameters with disorder

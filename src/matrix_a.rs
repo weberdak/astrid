@@ -23,17 +23,17 @@ fn r3(angle: f64) -> Matrix3<f64> {
 /// * `params` - Fixed input parameters for the calculation
 pub fn calc_matrix_a(params: &Params) -> Matrix3<f64> {
     // Precompute angles
-    let e_alpha = PI - params.ca_c_n;
-    let e_beta = PI - params.c_n_ca;
-    let e_gamma = PI - params.n_ca_c;
+    let e_alpha = PI - params.ca_c_n_rad();
+    let e_beta = PI - params.c_n_ca_rad();
+    let e_gamma = PI - params.n_ca_c_rad();
     let omega = PI;
 
     // Compute v
     let v = Vector3::new(
-        params.c_n * e_beta.cos()
-            + params.ca_c * (e_alpha - e_beta).cos()
-            + params.n_ca,
-        params.c_n * -e_beta.sin() + params.ca_c * (e_alpha - e_beta).sin(),
+        params.c_n() * e_beta.cos()
+            + params.ca_c() * (e_alpha - e_beta).cos()
+            + params.n_ca(),
+        params.c_n() * -e_beta.sin() + params.ca_c() * (e_alpha - e_beta).sin(),
         0.0,
     );
 
@@ -41,9 +41,9 @@ pub fn calc_matrix_a(params: &Params) -> Matrix3<f64> {
     let c = r3(e_beta)
         * r1(omega)
         * r3(e_alpha)
-        * r1(params.psi)
+        * r1(params.psi_rad())
         * r3(e_gamma)
-        * r1(params.phi);
+        * r1(params.phi_rad());
 
     // Extract axis components
     let a = Vector3::new(
@@ -64,7 +64,7 @@ pub fn calc_matrix_a(params: &Params) -> Matrix3<f64> {
     let haf = Matrix3::from_columns(&[r, a.cross(&r), a]).transpose();
 
     // Build R3 for final transform
-    let r3 = r3(params.beta + params.ca_n_h);
+    let r3 = r3(params.beta_rad() + params.ca_n_h_rad());
 
     // Build permutation matrix for final transform
     let perm = Matrix3::new(0.0, 0.0, 1.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0);
