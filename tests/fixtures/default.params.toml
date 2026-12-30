@@ -1,0 +1,58 @@
+[file.in]
+peak-list = "" # Peak list (CSV, optional)
+
+[file.out]
+wave = "wave.csv" # Wave data (CSV, optional)
+log = "astrid.log" # Detailed log for simulation and fitting (text, optional)
+residues = "residues.csv" # Experimental and simulated data for each residue (CSV, optional)
+fit = "fit.csv" # RMSD for each tilt, rotation and order combination (CSV, optional)
+
+[sample]
+tilt = 20.0 # Helix tilt angle in degrees
+rotation = 0.0 # Azimuthal angle at resnum-ref in degrees
+order = 1.0 # Order parameter of rigid-body helix motion
+flip = 0.0 # Angle of bilayer normal to magnetic field in degrees
+resnum-start = 1 # First residue number to simulate
+resnum-end = 18 # Last residue number to simulate
+resnum-ref = 1 # Residue at which the azimuthal angle is defined
+interpolation = 25 # Calculate a wave point every N degrees
+sequence = "" # Single-letter amino acid sequence of simulated residues (optional)
+
+[helix]
+dihe-phi = -63.0 # φ dihedral angle for an ideal helix in degrees
+dihe-psi = -42.0 # ψ dihedral angle for an ideal helix in degrees
+bond-ca-c = 1.52 # Cα-C bond length in angstroms
+bond-c-n = 1.35 # C-N bond length in angstroms
+bond-n-ca = 1.45 # N-Cα bond length in angstroms
+angl-ca-c-n = 117.5 # Cα-C-N bond angle in degrees
+angl-c-n-ca = 124.0 # C-N-Cα bond angle in degrees
+angl-n-ca-c = 107.4 # N-Cα-C bond angle in degrees
+angl-ca-n-h = 116.0 # Cα-N-H bond angle in degrees
+
+[pas]
+beta = 17.0 # Beta rotation of the 15N PAS from amide plane in degrees
+delta-xx = 57.3 # Smallest component of the 15N CSA tensor in ppm
+delta-yy = 81.2 # Intermediate component of the 15N CSA tensor in ppm
+delta-zz = 228.1 # Largest component of the 15N CSA tensor in ppm
+
+[dipolar]
+coupling = 10.735 # Dipolar coupling constant for the 15N-1H bond in kHz
+
+[fit]
+fit-tilt = false # Set to true to fit tilt angle
+fit-tilt-range = [0.0, 90.0] # Tilt angle search range in degrees
+fit-tilt-step = 1.0 # Tilt angle step size in degrees
+fit-rotation = false # Set to true to fit azimuthal angle
+fit-rotation-range = [0.0, 360.0] # Azimuthal angle search range in degrees
+fit-rotation-step = 4.0 # Azimuthal angle step size in degrees
+fit-order = false # Set to true to fit order parameter
+fit-order-range = [0.5, 1.0] # Order parameter search range
+fit-order-step = 0.05 # Order parameter step size
+resnum-exclude = [] # Experimental residue numbers to exclude from fitting
+
+[fit.errors]
+fit-errors = false # Set to true to estimate fitting errors
+replicates = 10 # Number of replicate fits to use for error estimation
+random-seed = 42 # Seed to randomise peak positions for each replicate
+sigma-15n = 1.6 # Average FWHM of peaks in 15N dimension in ppm
+sigma-dc = 0.4 # Average FWHM of peaks in 15N-1H dipolar coupling dimension in kHz
